@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { runChecks, parseRobots, robotsAllows, ruleMatches, isBlockedIp, normalizeUrl, analyzeHtml, analyzeSitemap, realFetcher } from '../src/gatecheck.js';
+import { runChecks, parseRobots, robotsAllows, ruleMatches, isBlockedIp, normalizeUrl, analyzeHtml, analyzeSitemap, realFetcher } from '../src/crawler-check.js';
 
 const page = (text, status = 200) => ({ ok: true, status, headers: {}, redirects: [], text });
 
