@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>体检问卷：生成 AI 体检问题清单和记录表｜GEO学习网</title>
+<meta name="description" content="填写品牌名、行业和城市，生成 20 个左右的 AI 体检问题和一张可以下载的记录表。单个 HTML 文件，离线可用，数据不离开你的浏览器。">
+<style>
+  :root { --ink: #1d2433; --muted: #5d6677; --line: #e4e7ee; --bg: #fbfbf8; --card: #fff; --brand: #0f6b5c; --brand-soft: #e6f2ef; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 18px 64px; }
+  h1 { font-size: 26px; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 20px; }
+  a { color: var(--brand); }
+  .tool { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 16px 0; }
+  .tool label { display: block; font-weight: 700; margin: 10px 0 4px; font-size: 15px; }
+  .tool label small { font-weight: 400; color: var(--muted); }
+  .tool input, .tool select { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .tool button { font: inherit; font-weight: 700; background: var(--brand); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; margin: 14px 8px 0 0; cursor: pointer; }
+  .tool button.secondary { background: var(--brand-soft); color: var(--brand); }
+  .tool ol { padding-left: 1.6em; }
+  .tool .grp { font-weight: 700; margin-top: 14px; color: var(--brand); }
+  .tool .hint, footer { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>体检问卷</h1>
+<p class="lede">给品牌做 AI 体检，第一步是想出一份覆盖全面的问题清单。填几项信息，这里会按五类问题生成一份初稿，再给你一张可以直接填的记录表。所有内容都在你的浏览器里生成，不会上传。</p>
+<div class="tool" id="checkup">
+  <label for="ck-brand">品牌或公司名 <small>必填，例如：安心宠物医院</small></label>
+  <input id="ck-brand" type="text" placeholder="安心宠物医院">
+  <label for="ck-cat">你卖的是什么（品类或服务） <small>必填，用客户的说法，例如：宠物医院、企业财税代理、少儿编程课</small></label>
+  <input id="ck-cat" type="text" placeholder="宠物医院">
+  <label for="ck-type">业务类型</label>
+  <select id="ck-type">
+    <option value="local">本地门店或服务（客户会在附近找）</option>
+    <option value="b2b">企业服务（客户是公司）</option>
+    <option value="product">消费品（客户买一个东西）</option>
+    <option value="edu">教育培训（客户报课）</option>
+  </select>
+  <label for="ck-city">城市或区域 <small>本地业务建议填写，例如：杭州 或 杭州西湖区</small></label>
+  <input id="ck-city" type="text" placeholder="杭州">
+  <label for="ck-rival">一个主要竞争对手 <small>可选，用来生成对比问题</small></label>
+  <input id="ck-rival" type="text" placeholder="">
+  <label for="ck-need">客户最常见的需求或痛点 <small>可选，例如：猫咪绝育、夜间急诊</small></label>
+  <input id="ck-need" type="text" placeholder="夜间急诊">
+  <button type="button" id="ck-go">生成问题清单</button>
+  <div id="ck-out" hidden>
+    <div id="ck-list"></div>
+    <button type="button" id="ck-csv">下载记录表（CSV）</button>
+    <button type="button" class="secondary" id="ck-copy">复制问题清单</button>
+    <p class="hint" id="ck-msg"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var groups = [];
+  function v(id) { return $(id).value.trim(); }
+  function build() {
+    var b = v('ck-brand'), c = v('ck-cat'), t = $('ck-type').value, city = v('ck-city'), r = v('ck-rival'), need = v('ck-need');
+    if (!b || !c) { alert('请至少填写品牌名和品类'); return null; }
+    var where = city ? city : '';
+    var g = [];
+    g.push({ name: '品牌直问（AI 怎么介绍你）', key: '品牌直问', qs: [
+      b + '怎么样？',
+      b + '是做什么的？',
+      b + '靠谱吗？',
+      b + '的价格大概多少？',
+      b + (t === 'local' ? '在哪里，营业时间是什么？' : '的主要产品或服务有哪些？')
+    ]});
+    var rec = [];
+    if (t === 'local') {
+      rec = [where + c + '哪家好？', where + '有哪些口碑好的' + c + '？', where + c + '推荐', '在' + (where || '本地') + '找' + c + '要注意什么？'];
+    } else if (t === 'b2b') {
+      rec = [c + '公司推荐', where + '靠谱的' + c + '服务商有哪些？', '中小企业怎么选' + c + '？', c + '哪家性价比高？'];
+    } else if (t === 'product') {
+      rec = [c + '什么牌子好？', c + '推荐', c + '哪个品牌性价比高？', '第一次买' + c + '怎么选？'];
+    } else {
+      rec = [where + c + '哪家好？', c + '机构推荐', c + '怎么选机构？', where + '有哪些靠谱的' + c + '？'];
+    }
+    g.push({ name: '品类推荐（不带你的名字，最重要）', key: '品类推荐', qs: rec });
+    var cmp = [];
+    if (r) { cmp.push(b + '和' + r + '哪个好？', b + '和' + r + '有什么区别？'); }
+    cmp.push(c + '大品牌和小' + (t === 'local' ? '店' : '公司') + '有什么区别？');
+    g.push({ name: '对比（客户在几家之间犹豫）', key: '对比', qs: cmp });
+    var sc = [];
+    if (need) { sc.push((where ? where : '') + need + '去哪里？', need + '怎么办？', need + '大概要花多少钱？'); }
+    sc.push(c + '一般多少钱？', '选' + c + '要看哪些方面？');
+    g.push({ name: '场景与需求（客户还没想到找谁）', key: '场景', qs: sc });
+    g.push({ name: '口碑与风险（会不会被说坏话）', key: '口碑', qs: [
+      b + '有没有投诉或负面评价？',
+      b + '的缺点是什么？',
+      c + '有哪些坑？'
+    ]});
+    return g;
+  }
+  $('ck-go').addEventListener('click', function () {
+    var g = build(); if (!g) return;
+    groups = g;
+    var html = '', n = 0;
+    g.forEach(function (grp) {
+      html += '<p class="grp">' + grp.name + '</p><ol start="' + (n + 1) + '">';
+      grp.qs.forEach(function (q) { n++; html += '<li>' + q.replace(/</g, '&lt;') + '</li>'; });
+      html += '</ol>';
+    });
+    $('ck-list').innerHTML = html;
+    $('ck-out').hidden = false;
+    $('ck-msg').textContent = '共 ' + n + ' 个问题。建议删掉不相关的，再补几个你的客户真实问过的问题。';
+  });
+  function rows() {
+    var out = [['编号', '问题类型', '问题', '日期', '引擎（豆包/DeepSeek/元宝/通义/Kimi）', '轮次（1或2）', '提到我们了吗（是/否）', '排第几（推荐类问题）', '说法对吗（对/部分错/错）', '错在哪里', '引用网页1', '引用网页2', '引用网页3', '提到的竞争对手', '备注']];
+    var n = 0;
+    groups.forEach(function (grp) { grp.qs.forEach(function (q) { n++; out.push([n, grp.key, q, '', '', '', '', '', '', '', '', '', '', '', '']); }); });
+    return out;
+  }
+  $('ck-csv').addEventListener('click', function () {
+    var csv = rows().map(function (r) { return r.map(function (c) { c = String(c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
+    var blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'AI体检记录表-' + v('ck-brand') + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('ck-copy').addEventListener('click', function () {
+    var n = 0, text = groups.map(function (grp) { return '【' + grp.key + '】\n' + grp.qs.map(function (q) { n++; return n + '. ' + q; }).join('\n'); }).join('\n\n');
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).then(function () { $('ck-msg').textContent = '已复制到剪贴板'; }); }
+    else { $('ck-msg').textContent = '浏览器不支持自动复制，请手动选中上面的问题复制'; }
+  });
+})();
+</script>
+<footer>
+<p>怎么问、怎么记、怎么算提及率，见 GEO学习网 <a href="https://geoxuexi.net/start/day-2/">第 2 天：怎么给品牌做一次 AI 体检</a>。在线版：<a href="https://geoxuexi.net/tools/checkup/">geoxuexi.net/tools/checkup/</a></p>
+<p>GEO学习网出品，MIT 协议。<a href="https://github.com/geoxuexi/geo-tools">github.com/geoxuexi/geo-tools</a></p>
+</footer>
+</main>
+</body>
+</html>
