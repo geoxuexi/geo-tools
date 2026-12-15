@@ -1,21 +1,34 @@
-<p align="center">
-  <a href="https://geoxuexi.net/tools/"><img src="assets/banner.svg" alt="GEO学习网开源工具：门禁检查与体检问卷" width="100%"></a>
+<div align="center">
+
+<a href="https://geoxuexi.net"><img src="assets/logo.svg" width="88" height="88" alt="GEO学习网"></a>
+
+<h1>GEO学习网 · 开源工具</h1>
+
+<p><b>AI 爬虫进得来、读得到你的网站吗？</b></p>
+
+<p>门禁检查和体检问卷：配合 7 天 GEO 课程使用的两个免费工具</p>
+
+<p>
+  <a href="https://github.com/geoxuexi/geo-tools/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/geoxuexi/geo-tools?style=flat&logo=github&color=yellow"></a>
+  <a href="https://github.com/geoxuexi/geo-tools/commits/main"><img alt="最近更新" src="https://img.shields.io/github/last-commit/geoxuexi/geo-tools?label=%E6%9C%80%E8%BF%91%E6%9B%B4%E6%96%B0&color=brightgreen"></a>
+  <a href="LICENSE"><img alt="MIT 协议" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <img alt="Node.js 18 及以上" src="https://img.shields.io/badge/node-%E2%89%A518-339933?logo=nodedotjs&logoColor=white">
+  <img alt="零依赖" src="https://img.shields.io/badge/dependencies-0-success">
+  <img alt="欢迎提 PR" src="https://img.shields.io/badge/PRs-welcome-ff69b4">
+  <a href="https://geoxuexi.net"><img alt="官网 geoxuexi.net" src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-geoxuexi.net-0f6b5c"></a>
 </p>
 
-<p align="center">
-  <a href="https://geoxuexi.net/tools/site-check/"><b>在线使用</b></a> ·
+<p>
+  <a href="https://geoxuexi.net/tools/site-check/">在线使用</a> ·
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#8-项分别查什么">8 项检查</a> ·
   <a href="https://geoxuexi.net/start/">7 天免费课程</a> ·
-  <a href="https://geoxuexi.net/data/">每周 AI 引用榜</a> ·
-  <a href="https://github.com/geoxuexi/geo-course">课程大纲与模板</a>
+  <a href="https://geoxuexi.net/data/">AI 引用榜</a>
 </p>
 
-<p align="center">
-  <img alt="MIT 协议" src="https://img.shields.io/badge/协议-MIT-0f6b5c">
-  <img alt="Node.js 18 及以上" src="https://img.shields.io/badge/Node.js-%E2%89%A518-0f6b5c">
-  <img alt="零依赖" src="https://img.shields.io/badge/第三方依赖-0-0f6b5c">
-</p>
+</div>
 
-# GEO学习网 · 开源工具
+---
 
 [GEO学习网](https://geoxuexi.net) 的免费工具，配合 7 天 GEO（生成式引擎优化）课程使用。GEO 研究的是怎样让豆包、DeepSeek、通义千问、腾讯元宝这类 AI 在回答问题时引用你的内容。
 
@@ -24,11 +37,19 @@
 | **门禁检查** `geo-gatecheck` | 输入一个网址，按 8 项检查 AI 爬虫进不进得来、读不读得到 | [第 5 天](https://geoxuexi.net/start/day-5/) | [网页版](https://geoxuexi.net/tools/site-check/)、命令行、Node.js 库 |
 | **体检问卷** | 输入品牌和行业，生成 20 个左右的 AI 体检问题和一张记录表 | [第 2 天](https://geoxuexi.net/start/day-2/) | [网页版](https://geoxuexi.net/tools/checkup/)、[单文件离线版](askkit/index.html) |
 
+## 特性
+
+- **对着国内 AI 来**：逐个检查百度、字节跳动、搜狗、神马、华为的爬虫，附带 4 个海外 AI 爬虫
+- **8 项检查对应一节课**：每一项为什么查、不合格怎么改，[第 5 天的课](https://geoxuexi.net/start/day-5/)里都有讲解
+- **查不了的就说查不了**：防火墙、搜索引擎提交、基础信息这 3 项只给自查方法，不给假结论
+- **零依赖**：一个文件的核心逻辑，Node.js 18 以上直接跑，网页、命令行、代码里都能用
+- **默认安全**：拒绝内网地址，限制响应大小和超时，可以放心接进自己的服务
+
 ## 门禁检查
 
 文章写好了，AI 还是不提你。在怀疑内容之前，先确认一件更基础的事：AI 的爬虫能不能进入你的网站，进来以后读不读得到正文。
 
-### 三种用法
+### 快速开始
 
 **不想装任何东西**：打开 [geoxuexi.net/tools/site-check/](https://geoxuexi.net/tools/site-check/)，填网址。
 
