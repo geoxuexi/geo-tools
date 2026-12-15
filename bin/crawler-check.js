@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// 门禁检查的命令行入口：geo-gatecheck <网址> [--json] [--allow-private]
-import { runChecks } from '../src/gatecheck.js';
+// AI 爬虫检测的命令行入口：ai-crawler-check <网址> [--json] [--allow-private]
+import { runChecks } from '../src/crawler-check.js';
 
 const args = process.argv.slice(2);
 const flags = new Set(args.filter((a) => a.startsWith('-')));
 const url = args.find((a) => !a.startsWith('-'));
 
-const HELP = `门禁检查（geo-gatecheck）：看 AI 爬虫进不进得来、读不读得到你的网站
+const HELP = `AI 爬虫检测（ai-crawler-check）：看 AI 爬虫进不进得来、读不读得到你的网站
 
 用法：
-  geo-gatecheck <网址> [选项]
+  ai-crawler-check <网址> [选项]
 
 选项：
   --json            输出 JSON，方便接到别的程序里
@@ -17,8 +17,8 @@ const HELP = `门禁检查（geo-gatecheck）：看 AI 爬虫进不进得来、�
   -h, --help        显示这段说明
 
 例子：
-  geo-gatecheck https://example.com
-  geo-gatecheck https://example.com/about/ --json
+  ai-crawler-check https://example.com
+  ai-crawler-check https://example.com/about/ --json
 
 有一项不合格时，退出码是 1。
 课程和网页版：https://geoxuexi.net/tools/site-check/`;

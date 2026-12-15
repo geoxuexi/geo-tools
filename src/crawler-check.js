@@ -1,4 +1,4 @@
-// 门禁检查（geo-gatecheck）的核心逻辑：按 8 项检查一个网页，看 AI 爬虫进不进得来、读不读得到。
+// AI 爬虫检测（ai-crawler-check）的核心逻辑：按 8 项检查一个网页，看 AI 爬虫进不进得来、读不读得到。
 // GEO学习网出品，https://geoxuexi.net/tools/site-check/ 用的是同一套逻辑。
 // 没有第三方依赖，需要 Node.js 18 或更高版本。
 import http from 'node:http';
@@ -20,7 +20,7 @@ export const OVERSEAS_BOTS = [
   { ua: 'Google-Extended', owner: 'Google' },
 ];
 
-const TOOL_UA = 'Mozilla/5.0 (compatible; geo-gatecheck/1.0; +https://github.com/geoxuexi/geo-tools)';
+const TOOL_UA = 'Mozilla/5.0 (compatible; ai-crawler-check/1.0; +https://github.com/geoxuexi/geo-tools)';
 const PROBE_UAS = [
   { name: 'Bytespider', ua: 'Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com)' },
   { name: 'Baiduspider', ua: 'Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)' },
