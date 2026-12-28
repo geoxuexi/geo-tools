@@ -1,16 +1,28 @@
 {
-  "name": "ai-crawler-check",
-  "version": "0.1.0",
-  "description": "AI 爬虫检测：检查国内外 AI 爬虫能不能进入并读到你的网站。GEO学习网出品。",
+  "name": "geo-tools",
+  "version": "0.2.0",
+  "description": "GEO 四项体检 CLI：robots.txt、llms.txt / sitemap、JSON-LD、首屏可读性。零依赖，Node.js 18+。GEO学习网出品。",
   "type": "module",
   "license": "MIT",
   "homepage": "https://geoxuexi.net/tools/site-check/",
   "repository": { "type": "git", "url": "git+https://github.com/geoxuexi/geo-tools.git" },
   "bugs": { "url": "https://github.com/geoxuexi/geo-tools/issues" },
-  "keywords": ["geo", "generative-engine-optimization", "生成式引擎优化", "robots.txt", "ai-crawler", "bytespider", "baiduspider", "doubao", "deepseek", "seo"],
-  "bin": { "ai-crawler-check": "bin/crawler-check.js" },
-  "exports": "./src/crawler-check.js",
-  "files": ["bin", "src", "README.md", "LICENSE"],
+  "keywords": ["geo", "generative-engine-optimization", "生成式引擎优化", "robots.txt", "llms.txt", "ai-crawler", "json-ld", "bytespider", "baiduspider", "doubao", "deepseek", "seo"],
+  "bin": {
+    "geo-tools": "./bin/geo-tools.js",
+    "ai-crawler-check": "./bin/crawler-check.js"
+  },
+  "exports": {
+    ".": "./src/crawler-check.js",
+    "./audit": "./src/geo-audit.js",
+    "./crawler-check": "./src/crawler-check.js",
+    "./crawler-check.js": "./src/crawler-check.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["bin", "src", "README.md", "LICENSE", "assets"],
   "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test" }
+  "scripts": {
+    "test": "node --test",
+    "audit": "node ./bin/geo-tools.js"
+  }
 }
