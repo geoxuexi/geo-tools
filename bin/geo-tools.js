@@ -36,7 +36,7 @@ const HELP = `GEO 四项体检（geo-tools）：robots.txt、llms.txt / sitemap�
   geo-tools https://example.com --format json
 
 有一项不合格时，退出码是 1。
-网页版：https://geoxuexi.net/tools/site-check/
+网页版：https://geoxuexi.cn/tools/site-check/
 原 8 项 AI 爬虫检查：ai-crawler-check <网址>`;
 
 if (flags.has('-h') || flags.has('--help') || !url) {

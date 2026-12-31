@@ -21,12 +21,12 @@ export {
 } from './crawler-check.js';
 
 export const GUIDES = {
-  siteCheck: 'https://geoxuexi.net/tools/site-check/',
-  schema: 'https://geoxuexi.net/qa/schema/',
-  day5: 'https://geoxuexi.net/start/day-5/',
-  geoVsSeo: 'https://geoxuexi.net/learn/geo-vs-seo/',
-  doubao: 'https://geoxuexi.net/ai/doubao/',
-  deepseek: 'https://geoxuexi.net/ai/deepseek/',
+  siteCheck: 'https://geoxuexi.cn/tools/site-check/',
+  schema: 'https://geoxuexi.cn/qa/schema/',
+  day5: 'https://geoxuexi.cn/start/day-5/',
+  geoVsSeo: 'https://geoxuexi.cn/learn/geo-vs-seo/',
+  doubao: 'https://geoxuexi.cn/ai/doubao/',
+  deepseek: 'https://geoxuexi.cn/ai/deepseek/',
 };
 
 export const AI_BOTS = [

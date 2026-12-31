@@ -4,7 +4,7 @@
   "description": "GEO 四项体检 CLI：robots.txt、llms.txt / sitemap、JSON-LD、首屏可读性。零依赖，Node.js 18+。GEO学习网出品。",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://geoxuexi.net/tools/site-check/",
+  "homepage": "https://geoxuexi.cn/tools/site-check/",
   "repository": { "type": "git", "url": "git+https://github.com/geoxuexi/geo-tools.git" },
   "bugs": { "url": "https://github.com/geoxuexi/geo-tools/issues" },
   "keywords": ["geo", "generative-engine-optimization", "生成式引擎优化", "robots.txt", "llms.txt", "ai-crawler", "json-ld", "bytespider", "baiduspider", "doubao", "deepseek", "seo"],

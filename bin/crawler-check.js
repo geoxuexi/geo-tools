@@ -21,7 +21,7 @@ const HELP = `AI 爬虫检测（ai-crawler-check）：看 AI 爬虫进不进得�
   ai-crawler-check https://example.com/about/ --json
 
 有一项不合格时，退出码是 1。
-课程和网页版：https://geoxuexi.net/tools/site-check/`;
+课程和网页版：https://geoxuexi.cn/tools/site-check/`;
 
 if (flags.has('-h') || flags.has('--help') || !url) {
   console.log(HELP);
@@ -54,7 +54,7 @@ try {
       for (const d of it.details) console.log(paint('90', `            ${d}`));
       if (it.fix) console.log(`            怎么办：${it.fix}`);
     }
-    console.log(paint('90', '\n每一项的讲解和改法：https://geoxuexi.net/start/day-5/'));
+    console.log(paint('90', '\n每一项的讲解和改法：https://geoxuexi.cn/start/day-5/'));
   }
   process.exit(result.ok && result.summary.fail === 0 ? 0 : 1);
 } catch (e) {

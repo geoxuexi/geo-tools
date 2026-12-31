@@ -63,7 +63,7 @@ test('问题站点：4 项给出 fail/warn，并带教程链接', async () => {
   assert.deepEqual(st, { robots: 'fail', discovery: 'fail', schema: 'warn', readability: 'fail' });
   for (const c of r.checks.filter((x) => x.status !== 'pass')) {
     assert.ok(c.fix, c.id);
-    assert.match(c.guide, /^https:\/\/geoxuexi\.net\/.+\/$/);
+    assert.match(c.guide, /^https:\/\/geoxuexi\.cn\/.+\/$/);
   }
 });
 
@@ -100,7 +100,7 @@ test('三种输出格式都能渲染，markdown/json 含修复链接', async () 
   const json = JSON.parse(formatJson(r));
   assert.match(term, /GEO 四项体检/);
   assert.match(md, /## WARN · llms\.txt/);
-  assert.match(md, /https:\/\/geoxuexi\.net\/tools\/site-check\//);
+  assert.match(md, /https:\/\/geoxuexi\.cn\/tools\/site-check\//);
   assert.equal(json.checks.length, 4);
   assert.equal(json.tool, 'geo-tools');
 });

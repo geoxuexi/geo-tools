@@ -42,7 +42,7 @@ export function formatMarkdown(result) {
     }
     lines.push(``);
   }
-  lines.push(`网页版：https://geoxuexi.net/tools/site-check/`);
+  lines.push(`网页版：https://geoxuexi.cn/tools/site-check/`);
   lines.push(``);
   return lines.join('\n');
 }
@@ -65,7 +65,7 @@ export function formatTerminal(result, { color = false } = {}) {
     if (c.status !== 'pass' && c.guide) lines.push(paint(color, '36', `            教程：${c.guide}`));
   });
   lines.push('');
-  lines.push(paint(color, '90', '网页免安装版：https://geoxuexi.net/tools/site-check/'));
+  lines.push(paint(color, '90', '网页免安装版：https://geoxuexi.cn/tools/site-check/'));
   lines.push(paint(color, '90', '原 8 项爬虫检查仍可用：ai-crawler-check <网址>'));
   return lines.join('\n');
 }

@@ -1,5 +1,5 @@
 // AI 爬虫检测（ai-crawler-check）的核心逻辑：按 8 项检查一个网页，看 AI 爬虫进不进得来、读不读得到。
-// GEO学习网出品，https://geoxuexi.net/tools/site-check/ 用的是同一套逻辑。
+// GEO学习网出品，https://geoxuexi.cn/tools/site-check/ 用的是同一套逻辑。
 // 没有第三方依赖，需要 Node.js 18 或更高版本。
 import http from 'node:http';
 import https from 'node:https';
@@ -359,7 +359,7 @@ export async function runChecks(inputUrl, options = {}) {
       items.push(item(1, 'robots.txt', 'warn', `robots.txt 打不开（${robotsRes.error}）`, [], '确认 /robots.txt 能在浏览器里打开。打不开时各家爬虫的处理方式不同，最稳妥的是放一份明确的文件。'));
     } else if (!robotsIsText) {
       items.push(item(1, 'robots.txt', 'warn', robotsRes.status === 404 ? '没有 robots.txt' : `robots.txt 返回了 ${robotsRes.status}，或者内容是一张网页`,
-        ['没有这份文件时，爬虫默认可以抓取，所以这一项不算不合格。'], '建议新建一份，对主要爬虫写明 Allow，并写上网站地图的地址。GEO学习网第 5 天的课里有可以直接用的配置：https://geoxuexi.net/start/day-5/'));
+        ['没有这份文件时，爬虫默认可以抓取，所以这一项不算不合格。'], '建议新建一份，对主要爬虫写明 Allow，并写上网站地图的地址。GEO学习网第 5 天的课里有可以直接用的配置：https://geoxuexi.cn/start/day-5/'));
     } else if (blockedDomestic.length) {
       items.push(item(1, 'robots.txt', 'fail', `robots.txt 禁止了 ${blockedDomestic.map((r) => r.ua).join('、')}`, details, '找到对应的 Disallow 规则，改成 Allow，或者删掉这条规则。'));
     } else if (blockedOverseas.length) {

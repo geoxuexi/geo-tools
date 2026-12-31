@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://geoxuexi.net/"><img src="assets/logo.svg" width="88" height="88" alt="GEO学习网"></a>
+<a href="https://geoxuexi.cn/"><img src="assets/logo.svg" width="88" height="88" alt="GEO学习网"></a>
 
 <h1>geo-tools</h1>
 
@@ -14,7 +14,7 @@
 </p>
 
 <p>
-  <img src="assets/demo.svg" width="860" alt="geo-tools 对 geoxuexi.net 跑出 4 项合格的终端演示">
+  <img src="assets/demo.svg" width="860" alt="geo-tools 对 geoxuexi.cn 跑出 4 项合格的终端演示">
 </p>
 
 <p>
@@ -22,7 +22,7 @@
 </p>
 
 <p>
-  不想装 Node？用<a href="https://geoxuexi.net/tools/site-check/">网页免安装版</a>
+  不想装 Node？用<a href="https://geoxuexi.cn/tools/site-check/">网页免安装版</a>
 </p>
 
 </div>
@@ -79,21 +79,21 @@ node ./bin/geo-tools.js https://example.com
 
 ## 相关教程与工具
 
-- [7 天免费课程](https://geoxuexi.net/start/)：从零走完一遍 GEO
-- [第 2 天：品牌 AI 体检](https://geoxuexi.net/start/day-2/)：先列出客户会问 AI 的问题
-- [第 4 天：答案写在开头](https://geoxuexi.net/start/day-4/)：首屏就要能被摘走
-- [第 5 天：8 项技术检查](https://geoxuexi.net/start/day-5/)：robots.txt、正文、网站地图
-- [第 7 天：复测有没有效果](https://geoxuexi.net/start/day-7/)
-- [GEO 和 SEO 的区别](https://geoxuexi.net/learn/geo-vs-seo/)：先让爬虫找得到，再谈引用
-- [怎么衡量 GEO](https://geoxuexi.net/learn/measure-geo/)
-- [结构化数据有用吗](https://geoxuexi.net/qa/schema/)
-- [怎么让豆包推荐你](https://geoxuexi.net/ai/doubao/)
-- [怎么让 DeepSeek 推荐你](https://geoxuexi.net/ai/deepseek/)
-- [AI 引用榜](https://geoxuexi.net/data/)：每周公开实测
-- [GEO 术语百科](https://geoxuexi.net/glossary/)
-- [提示词生成器网页版](https://geoxuexi.net/tools/checkup/)
-- [GEO 监测工具怎么选](https://geoxuexi.net/tools/monitoring/)
-- [课程目录](https://geoxuexi.net/courses/)
+- [7 天免费课程](https://geoxuexi.cn/start/)：从零走完一遍 GEO
+- [第 2 天：品牌 AI 体检](https://geoxuexi.cn/start/day-2/)：先列出客户会问 AI 的问题
+- [第 4 天：答案写在开头](https://geoxuexi.cn/start/day-4/)：首屏就要能被摘走
+- [第 5 天：8 项技术检查](https://geoxuexi.cn/start/day-5/)：robots.txt、正文、网站地图
+- [第 7 天：复测有没有效果](https://geoxuexi.cn/start/day-7/)
+- [GEO 和 SEO 的区别](https://geoxuexi.cn/learn/geo-vs-seo/)：先让爬虫找得到，再谈引用
+- [怎么衡量 GEO](https://geoxuexi.cn/learn/measure-geo/)
+- [结构化数据有用吗](https://geoxuexi.cn/qa/schema/)
+- [怎么让豆包推荐你](https://geoxuexi.cn/ai/doubao/)
+- [怎么让 DeepSeek 推荐你](https://geoxuexi.cn/ai/deepseek/)
+- [AI 引用榜](https://geoxuexi.cn/data/)：每周公开实测
+- [GEO 术语百科](https://geoxuexi.cn/glossary/)
+- [提示词生成器网页版](https://geoxuexi.cn/tools/checkup/)
+- [GEO 监测工具怎么选](https://geoxuexi.cn/tools/monitoring/)
+- [课程目录](https://geoxuexi.cn/courses/)
 
 ## 协议
 
